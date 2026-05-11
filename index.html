@@ -62,6 +62,40 @@
     #qrcode img {
       display: block;
     }
+    .btn-save {
+      display: inline-block;
+      background: #07c160;
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 24px;
+      font-family: inherit;
+    }
+    .btn-save:active {
+      background: #06ad56;
+    }
+    .save-section {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid #eee;
+    }
+    .toast {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.75);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 999;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -83,16 +117,52 @@
       <div class="info-label">电话</div>
       <div class="info-value">18501031941</div>
     </div>
-    <div class="qr-section">
-      <p>扫描二维码保存到通讯录</p>
-      <img id="qrcode" src="" alt="扫描保存通讯录" width="150" height="150">
+    <div class="save-section">
+      <button class="btn-save" id="btnSave">一键保存到通讯录</button>
+      <div class="qr-section">
+        <p>或扫描二维码保存</p>
+        <img id="qrcode" src="" alt="扫描保存通讯录" width="150" height="150">
+      </div>
     </div>
   </div>
+  <div class="toast" id="toast"></div>
   <script>
     (function() {
       var vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:任佳祥\nORG:中核咨询;企业发展部\nTITLE:采购管理岗\nTEL;TYPE=CELL:18501031941\nEND:VCARD";
-      var url = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(vcard);
-      document.getElementById("qrcode").src = url;
+
+      // QR code
+      var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(vcard);
+      document.getElementById("qrcode").src = qrUrl;
+
+      // Save button
+      function showToast(msg) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        setTimeout(function() { t.style.display = "none"; }, 2000);
+      }
+
+      document.getElementById("btnSave").addEventListener("click", function() {
+        var blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+
+        // Try download approach
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "任佳祥.vcf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        // For iOS Safari/WeChat that may not support download attr,
+        // also try opening the URL directly after a short delay
+        setTimeout(function() {
+          window.open(url, "_blank");
+          URL.revokeObjectURL(url);
+        }, 300);
+
+        showToast("如未弹出，请用浏览器打开此页面重试");
+      });
     })();
   </script>
 </body>
