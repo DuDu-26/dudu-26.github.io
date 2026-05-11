@@ -21,6 +21,7 @@
       box-shadow: 0 20px 60px rgba(0,0,0,0.15);
       min-width: 380px;
       max-width: 90vw;
+      text-align: center;
     }
     .card h1 {
       font-size: 24px;
@@ -31,6 +32,7 @@
     }
     .info-item {
       margin-bottom: 24px;
+      text-align: left;
     }
     .info-item:last-child { margin-bottom: 0; }
     .info-label {
@@ -43,6 +45,22 @@
     .info-value {
       font-size: 18px;
       color: #333;
+    }
+    .qr-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #eee;
+    }
+    .qr-section p {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 12px;
+    }
+    #qrcode {
+      display: inline-block;
+    }
+    #qrcode img {
+      display: block;
     }
   </style>
 </head>
@@ -65,6 +83,20 @@
       <div class="info-label">电话</div>
       <div class="info-value">18501031941</div>
     </div>
+    <div class="qr-section">
+      <p>扫描二维码保存到通讯录</p>
+      <div id="qrcode"></div>
+    </div>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    new QRCode(document.getElementById("qrcode"), {
+      text: "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:任佳祥\r\nORG:中核咨询;企业发展部\r\nTITLE:采购管理岗\r\nTEL;TYPE=CELL:18501031941\r\nEND:VCARD",
+      width: 128,
+      height: 128,
+      colorDark: "#333333",
+      colorLight: "#ffffff",
+    });
+  </script>
 </body>
 </html>
