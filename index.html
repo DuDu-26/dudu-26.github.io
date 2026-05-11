@@ -85,18 +85,15 @@
     </div>
     <div class="qr-section">
       <p>扫描二维码保存到通讯录</p>
-      <div id="qrcode"></div>
+      <img id="qrcode" src="" alt="扫描保存通讯录" width="150" height="150">
     </div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script>
-    new QRCode(document.getElementById("qrcode"), {
-      text: "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:任佳祥\r\nORG:中核咨询;企业发展部\r\nTITLE:采购管理岗\r\nTEL;TYPE=CELL:18501031941\r\nEND:VCARD",
-      width: 128,
-      height: 128,
-      colorDark: "#333333",
-      colorLight: "#ffffff",
-    });
+    (function() {
+      var vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:任佳祥\nORG:中核咨询;企业发展部\nTITLE:采购管理岗\nTEL;TYPE=CELL:18501031941\nEND:VCARD";
+      var url = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(vcard);
+      document.getElementById("qrcode").src = url;
+    })();
   </script>
 </body>
 </html>
