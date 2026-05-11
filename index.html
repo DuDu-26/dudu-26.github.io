@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人信息</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 48px 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      min-width: 380px;
+      max-width: 90vw;
+    }
+    .card h1 {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #667eea;
+    }
+    .info-item {
+      margin-bottom: 24px;
+    }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-label {
+      font-size: 13px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .info-value {
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>个人名片</h1>
+    <div class="info-item">
+      <div class="info-label">姓名</div>
+      <div class="info-value">任佳祥</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">单位</div>
+      <div class="info-value">中核咨询 企业发展部</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">岗位</div>
+      <div class="info-value">采购管理岗</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">电话</div>
+      <div class="info-value">18501031941</div>
+    </div>
+  </div>
+</body>
+</html>
